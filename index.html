@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Trabajadores - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        
+        /* =============================
+   ESTILOS DEL SISTEMA - styles.css
+   Cada línea tiene su explicación
+   ============================= */
+
+/* --- Quitamos márgenes del navegador --- */
+body {
+    margin: 0; /* elimina espacios del navegador */
+    font-family: Arial, sans-serif; /* tipografía básica */
+    background: #f0f0f0; /* color gris claro para el fondo */
+}
+
+/* --- BARRA SUPERIOR --- */
+.top-bar {
+    background: #ffffff; /* fondo blanco */
+    padding: 8px 20px; /* espacio interno */
+    display: flex; /* elementos en línea */
+    justify-content: space-between; /* separación extremos */
+    align-items: center; /* centrar vertical */
+    border-bottom: 1px solid #ccc; /* línea inferior gris */
+}
+
+/* --- Íconos de redes --- */
+/* 🟦 Contenedor general */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+}
+
+/* 🔴 Botón circular 3D */
+.social-icons a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 8px 0 #b7b7b7;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d; /* 🧠 Permite rotación real en 3D */
+}
+
+/* 🎡 Rotación 3D al pasar o tocar */
+.social-icons a:hover,
+.social-icons a:active {
+    transform: rotateY(360deg);  /* 🔥 Gira en su propio eje 3D */
+    box-shadow: 0 3px 0 #9d9d9d; /* Simula hundimiento en clic */
+}
+
+/* 🟢 Iconos */
+.social-icons img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+
+/* --- Caja de búsqueda --- */
+.search-box input {
+    padding: 6px; /* espacio interno */
+    width: 220px; /* ancho del input */
+}
+.search-box button {
+    padding: 6px 15px; /* tamaño del botón */
+    background: red; /* color rojo */
+    color: white; /* texto blanco */
+    border: none; /* sin borde */
+    cursor: pointer; /* cursor mano */
+}
+
+/* --- CABECERA (LOGO + TÍTULO) --- */
+.header-area {
+    background: #d0efff; /* fondo celeste claro */
+    padding: 20px; /* espacio interno */
+    display: flex; /* elementos en fila */
+    align-items: center; /* centrar vertical */
+}
+.logo {
+    height: 90px; /* tamaño del logo */
+    margin-right: 20px; /* separación del título */
+}
+
+/* --- SLIDER AUTOMÁTICO --- */
+/* CONTENEDOR DEL SLIDER */
+/* Contenedor del slider */
+.slider {
+    width: 90%;
+    height: 290px;        /* 🔥 Más pequeño */
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Cada imagen */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slide activo */
+.slide.active {
+    opacity: 1;
+}
+
+/* Botones */
+.btn-prev, .btn-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.btn-prev:hover, .btn-next:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+.btn-prev {
+    left: 10px;
+}
+
+.btn-next {
+    right: 10px;
+}
+
+
+
+/* --- MENÚ ROJO PRINCIPAL --- */
+.menu {
+    background: red; /* barra de menú roja */
+    display: flex; /* elementos en fila */
+    padding: 0; /* sin padding */
+    margin: 0; /* sin margen */
+    list-style: none; /* sin puntos */
+}
+.menu > li {
+    position: relative; /* necesario para submenús */
+}
+.menu > li > a {
+    color: white; /* texto blanco */
+    padding: 5px 8px; /* tamaño de los botones */
+    display: block; /* que sea clickeable */
+    text-decoration: none; /* sin líneas */
+    font-weight: bold; /* letra gruesa */
+}
+.menu > li > a:hover {
+    background: #cc0000; /* rojo más oscuro al pasar */
+}
+
+/* --- SUBMENÚS --- */
+.submenu {
+    position: absolute; /* cae debajo del menú */
+    background: white; /* fondo blanco */
+    list-style: none; /* sin puntos */
+    padding: 0;
+    margin: 0;
+    width: 170px; /* ancho del submenú */
+    display: none; /* oculto por defecto */
+    border: 1px solid #ccc; /* borde gris claro */
+    z-index: 3; /* encima de otros elementos */
+}
+.submenu li a {
+    padding: 10px; /* tamaño internos */
+    display: block; /* enlace en bloque */
+    text-decoration: none; /* quitar línea */
+    color: black; /* texto negro */
+    font-size: 14px; /* tamaño del texto */
+}
+.submenu li a:hover {
+    background: #eee; /* gris claro al pasar */
+}
+.menu li:hover .submenu {
+    display: block; /* mostrar submenú al pasar */
+}
+
+/* --- CUERPO DE LA PÁGINA --- */
+.content {
+    padding: 20px; /* espacio interno */
+    background: white; /* fondo blanco */
+    margin: 20px; /* separación */
+    border-radius: 10px; /* bordes redondeados */
+}
+.welcome {
+    font-size: 22px; /* tamaño letra */
+    font-weight: bold; /* gruesa */
+    color: #333; /* gris oscuro */
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    background: #222; /* fondo negro gris */
+    color: white; /* texto blanco */
+    text-align: center; /* centrado */
+    padding: 15px; /* espacio */
+    margin-top: 30px; /* separación arriba */
+}
+
+/* --- RESPONSIVE PARA CELULAR --- */
+@media (max-width: 600px) {
+    .top-bar {
+        flex-direction: column; /* acomoda vertical */
+        gap: 10px; /* espacio entre elementos */
+    }
+
+    .search-box input {
+        width: 150px; /* input más pequeño */
+    }
+
+    .header-area {
+        flex-direction: column; /* logo arriba título abajo */
+        text-align: center; /* centro el texto */
+    }
+
+    .menu {
+        flex-direction: column; /* menú vertical tipo app */
+    }
+
+    .menu > li > a {
+        padding: 12px; /* botones más compactos */
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- BARRA SUPERIOR -->
+<div class="social-icons">
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+
+
+    
+
+<!-- LOGO + TÍTULO -->
+<div class="header-area">
+    <img src="logo.jpg" class="logo">
+    <h1>SISTEMA DE TRABAJADORES</h1>
+</div>
+
+
+
+<!-- MENÚ PRINCIPAL -->
+<ul class="menu">
+    <li><a href="index.html">Inicio</a></li>
+
+    <li>
+        <a href="#">Trabajadores</a>
+        <ul class="submenu">
+            <li><a href="Registrar Trabajador.html">Registrar</a></li>
+            <li><a href="#">Buscar</a></li>
+            
+        </ul>
+    </li>
+
+
+    <li>
+        <a href="#">Patrones</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">Listar Y Buscar</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Horarios</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">Ver Horarios</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Dias Semana</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">Ver Dias</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Chacra</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">buscar </a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Tipos Trabajo</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">buscar </a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Pagos</a>
+        <ul class="submenu">
+            <li><a href="#">Registrar</a></li>
+            <li><a href="#">Listar Pagos </a></li>
+        </ul>
+    </li>
+
+    
+</ul>
+
+
+<!-- CONTENIDO -->
+<div class="content">
+    <p class="welcome">Bienvenido al sistema, <span id="nombreUsuario">Invitado</span> 👋</p>
+    <button type="button" class="btn-volver" onclick="window.location.href='login.html'">
+        Salir
+    <style>
+      .btn-volver {
+    margin-top: 15px;
+    width: 10%;
+    padding: 12px;
+    background: #0C4A90;
+    color: yellow;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: block;
+}
+
+.btn-volver:hover {
+    background: #083567;
+    transform: scale(1.03);
+}
+
+    </style>
+</div>
+
+
+
+<div class="slider" id="slider">
+    <div class="slide active"><img src="campo.png"></div>
+    <div class="slide"><img src="campo1.jpg"></div>
+    <div class="slide"><img src="campo2.jpg"></div>
+
+    <!-- Botones -->
+    <button class="btn-prev">❮</button>
+    <button class="btn-next">❯</button>
+</div>
+
+
+
+<!-- PIE DE PÁGINA -->
+<footer>
+    <p>Sistema de Trabajadores © 2025 - Diseñado por Ronal</p>
+</footer>
+
+<script>
+    
+    /* ============================================================
+   👤 1. MOSTRAR NOMBRE DEL USUARIO EN EL INDEX
+   ============================================================ */
+/*
+   El login debe guardar: localStorage.setItem("usuario", nombre);
+   Aquí lo recuperamos y lo mostramos.
+*/
+document.addEventListener("DOMContentLoaded", () => {
+    let nombre = localStorage.getItem("usuario");
+
+    if (nombre && nombre.trim() !== "") {
+        document.getElementById("nombreUsuario").textContent = nombre;
+    } else {
+        document.getElementById("nombreUsuario").textContent = "Invitado";
+    }
+});
+
+
+
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const btnPrev = document.querySelector(".btn-prev");
+const btnNext = document.querySelector(".btn-next");
+
+function showSlide(i) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[i].classList.add("active");
+}
+
+// Botón siguiente
+btnNext.addEventListener("click", () => {
+    index++;
+    if (index >= slides.length) index = 0;
+    showSlide(index);
+});
+
+// Botón anterior
+btnPrev.addEventListener("click", () => {
+    index--;
+    if (index < 0) index = slides.length - 1;
+    showSlide(index);
+});
+
+// Cambio automático
+setInterval(() => {
+    index++;
+    if (index >= slides.length) index = 0;
+    showSlide(index);
+}, 3000);
+
+// Mostrar el primero
+showSlide(index);
+
+
+
+
+</script>
+
+</body>
+</html>
